@@ -345,20 +345,6 @@ export function ContattiScreen({ onNavigate }: ContattiScreenProps) {
 
               <button
                 type="button"
-                onClick={() => onNavigate('workspace')}
-                className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label transition-opacity duration-150 ease-state-change hover:opacity-90 cursor-pointer"
-              >
-                <span
-                  className="material-symbols-outlined text-title-md"
-                  aria-hidden="true"
-                >
-                  assignment
-                </span>
-                <span className="text-label-lg">{tc.workspaceBtn}</span>
-              </button>
-
-              <button
-                type="button"
                 onClick={handleShareMenu}
                 className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-full bg-light-surface-container-high text-light-on-surface border border-light-outline-variant font-label transition-colors duration-150 ease-state-change hover:bg-light-surface-container-highest cursor-pointer"
               >

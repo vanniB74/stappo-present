@@ -19,7 +19,6 @@ const SLUG_ROUTES = [
   '/vini',
   '/mappa',
   '/contatti',
-  '/gmail',
 ];
 
 const STYLE_BY_LANG: Record<SupportedLang, string> = {

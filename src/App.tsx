@@ -4,7 +4,6 @@ import { CarouselScreen } from './components/CarouselScreen';
 import { ContattiScreen } from './components/ContattiScreen';
 import { MapScreen } from './components/MapScreen';
 import { ViniScreen } from './components/ViniScreen';
-import { WorkspaceScreen } from './components/WorkspaceScreen';
 import {
   LANGUAGE_OPTIONS,
   LanguageProvider,
@@ -19,7 +18,6 @@ const SCREEN_ICONS: { id: AppScreen; icon: string }[] = [
   { id: 'vini', icon: 'wine_bar' },
   { id: 'mappa', icon: 'location_on' },
   { id: 'contatti', icon: 'waving_hand' },
-  { id: 'workspace', icon: 'mail' },
 ];
 
 const SCREEN_TO_SLUG: Record<AppScreen, string> = {
@@ -28,7 +26,6 @@ const SCREEN_TO_SLUG: Record<AppScreen, string> = {
   vini: '/vini',
   mappa: '/mappa',
   contatti: '/contatti',
-  workspace: '/gmail',
 };
 
 function getScreenFromLocation(): AppScreen {
@@ -37,15 +34,13 @@ function getScreenFromLocation(): AppScreen {
   if (pathSlug === '/vini') return 'vini';
   if (pathSlug === '/mappa') return 'mappa';
   if (pathSlug === '/contatti') return 'contatti';
-  if (pathSlug === '/gmail' || pathSlug === '/workspace') return 'workspace';
 
   const hash = window.location.hash.replace('#', '').toLowerCase();
   if (
     hash === 'brindisi' ||
     hash === 'vini' ||
     hash === 'mappa' ||
-    hash === 'contatti' ||
-    hash === 'workspace'
+    hash === 'contatti'
   ) {
     return hash;
   }
@@ -203,7 +198,6 @@ function AppShell() {
         {activeScreen === 'contatti' && (
           <ContattiScreen onNavigate={handleNavigate} />
         )}
-        {activeScreen === 'workspace' && <WorkspaceScreen />}
       </div>
     </div>
   );

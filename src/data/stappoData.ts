@@ -3,8 +3,7 @@ export type AppScreen =
   | 'brindisi'
   | 'vini'
   | 'mappa'
-  | 'contatti'
-  | 'workspace';
+  | 'contatti';
 
 export interface CarouselSlide {
   id: string;
@@ -46,17 +45,17 @@ export const CAROUSEL_SLIDES: CarouselSlide[] = [
   {
     id: 'apertura',
     badge: '31 Dicembre 2026',
-    priceBadge: '€ 65 / persona',
+    priceBadge: '€ 50 / persona',
     kicker: 'Percorso Degustazione',
     title: 'Cenone di San Silvestro',
     description:
-      "Brindiamo insieme all'arrivo del 2027! Scopri le portate del menù (vini a scelta alla carta; calice di bollicine finale incluso).",
+      "Brindiamo insieme all'arrivo del 2027! Scopri le portate del menù (vini e calice di bollicine per il brindisi non inclusi, ordinabili alla carta).",
     location: "Via Duca D'Aosta 13, Cisternino",
     imageUrl: STAPPO_IMAGES.logoAndOpening,
     imageAlt:
       'Stappo Street Wine & Food a Cisternino, insegna in legno, calice di vino rosso e trulli',
     voiceSummary:
-      'Stappo, Street Wine and Food a Cisternino. Cenone di San Silvestro del 31 dicembre 2026 a sessantacinque euro a persona: quattro portate più il brindisi finale di mezzanotte incluso.',
+      'Stappo, Street Wine and Food a Cisternino. Cenone di San Silvestro del 31 dicembre 2026 a cinquanta euro a persona: quattro portate più panettone a mezzanotte. I vini ai pasti e il calice di bollicine per il brindisi sono ordinabili alla carta.',
   },
   {
     id: 'antipasto',
@@ -115,18 +114,18 @@ export const CAROUSEL_SLIDES: CarouselSlide[] = [
   },
   {
     id: 'panettone',
-    badge: 'Incluso nel menù',
+    badge: 'Panettone incluso',
     badgeVariant: 'secondary',
     kicker: 'Momento Separato · Mezzanotte',
     title: 'Panettone & Bollicine',
     description:
-      'Allo scoccare della mezzanotte: fetta di panettone della tradizione accompagnata dal calice di bollicine per il brindisi al 2027.',
+      'Allo scoccare della mezzanotte: fetta di panettone della tradizione inclusa nel menù, da abbinare a un calice di bollicine ordinabile alla carta per il brindisi al 2027.',
     imageUrl: STAPPO_IMAGES.brindisiPanettone,
     imageAlt:
       'Fetta di panettone artigianale con calice di bollicine per il brindisi di mezzanotte',
     isToast: true,
     voiceSummary:
-      'Brindisi di mezzanotte: fetta di panettone della tradizione servita separatamente con un calice di bollicine offerto e incluso nel menù per salutare il 2027.',
+      'Momento di mezzanotte: fetta di panettone della tradizione inclusa nel menù e servita separatamente. Anche il calice di bollicine per il brindisi al 2027 è ordinabile alla carta.',
   },
   {
     id: 'riepilogo',
@@ -136,7 +135,7 @@ export const CAROUSEL_SLIDES: CarouselSlide[] = [
     description: "Via Duca D'Aosta 13, Cisternino · A persona",
     isSummary: true,
     voiceSummary:
-      'Riepilogo del menù di San Silvestro da Stappo: sessantacinque euro a persona con brindisi finale incluso. I vini ai pasti sono ordinabili alla carta.',
+      'Riepilogo del menù di San Silvestro da Stappo: cinquanta euro a persona con panettone finale incluso. I vini ai pasti e il calice di bollicine per il brindisi non sono inclusi e si ordinano alla carta.',
   },
 ];
 
@@ -145,25 +144,25 @@ export const SUMMARY_COURSE_LINKS = [
   { slideIndex: 2, label: '2. Crespelle ricotta, gamberi e porcini', isHighlight: false },
   { slideIndex: 3, label: '3. Salmone in crosta di pistacchi', isHighlight: false },
   { slideIndex: 4, label: '4. Zampone con lenticchie (caldo)', isHighlight: false },
-  { slideIndex: 5, label: '5. Panettone & Bollicine (offerto)', isHighlight: true },
+  { slideIndex: 5, label: '5. Panettone incluso · Bollicine extra', isHighlight: true },
 ];
 
 export const BRINDISI_SUMMARY =
-  'Dettaglio del brindisi di mezzanotte da Stappo. A mezzanotte serviremo il panettone della tradizione accompagnato da un calice di bollicine offerto e incluso nel menù, separato dalla portata salata di zampone e lenticchie. I vini ai pasti restano ordinabili alla carta.';
+  'Dettaglio del brindisi di mezzanotte da Stappo. A mezzanotte serviremo il panettone della tradizione incluso nel menù, separato dalla portata salata di zampone e lenticchie. Sia i vini ai pasti sia il calice di bollicine per il brindisi non sono inclusi nel set menù e si ordinano alla carta.';
 
 export const VINI_SUMMARY =
-  "Carta dei vini della Puglia da Stappo. I vini durante la cena non sono inclusi nel menù e si ordinano alla carta tra le bottiglie e i calici disponibili in sala, dal Negroamaro al Primitivo dolce fino ai bianchi della Valle d'Itria. Il calice di bollicine per il brindisi con il panettone è invece offerto.";
+  "Carta dei vini della Puglia da Stappo. Tutti i vini durante la cena e anche il calice di bollicine per il brindisi finale non sono inclusi nel set menù e si ordinano alla carta tra le bottiglie e i calici disponibili in sala, dal Negroamaro al Primitivo dolce fino ai bianchi della Valle d'Itria.";
 
 export const CONTATTI_SUMMARY =
   "Ringraziamenti finali di Mauro Amato, proprietario di Stappo Street Wine and Food a Cisternino, in via Duca D'Aosta tredici. Da questa pagina puoi prenotare un tavolo su WhatsApp, chiamare, inviare un'email o aprire la posizione su mappa.";
 
 export const MENU_SHARE_TEXT = [
   "Stappo — Street Wine & Food (Via Duca D'Aosta 13, Cisternino)",
-  'Cenone di San Silvestro · 31 Dicembre 2026 (€ 65 / persona)',
+  'Cenone di San Silvestro · 31 Dicembre 2026 (€ 50 / persona)',
   '1. Insalata di mare alla barese e rosa di salmone affumicato',
   '2. Crespelle fatte in casa con ricotta, gamberi e porcini',
   '3. Darna di salmone in crosta di pistacchi',
   '4. Zampone con lenticchie (portata calda salata)',
-  'Brindisi di Mezzanotte: Panettone & Calice di bollicine (incluso nel menù)',
-  'Vini ai pasti ordinabili alla carta · Mauro Amato',
+  'Brindisi di Mezzanotte: Panettone incluso · Calice di bollicine extra',
+  'Vini e calice del brindisi ordinabili alla carta · Mauro Amato',
 ].join('\n');
