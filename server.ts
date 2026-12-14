@@ -1,9 +1,9 @@
 import 'dotenv/config';
 import { GoogleGenAI } from '@google/genai';
-import express, { Request } from 'express';
+import express from 'express';
+import type { Request } from 'express';
 import fs from 'fs';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 
 type SupportedLang = 'it' | 'en' | 'fr' | 'de';
 
@@ -186,6 +186,7 @@ async function startServer() {
   });
 
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
