@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { GoogleGenAI } from '@google/genai';
-import express from 'express';
+import express, { Request } from 'express';
+import fs from 'fs';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
 
@@ -9,6 +10,17 @@ type SupportedLang = 'it' | 'en' | 'fr' | 'de';
 const PORT = Number(process.env.PORT || 3000);
 const MAX_TEXT_LENGTH = 2000;
 const MAX_CACHE_ENTRIES = 80;
+const SOCIAL_PREVIEW_IMAGE_PATH = '/assets/aistudio/Gemini_Generated_Image_04b723f2.jpeg';
+const DEFAULT_SLUG = '/cenone-san-silvestro-2027';
+const SLUG_ROUTES = [
+  '/',
+  '/cenone-san-silvestro-2027',
+  '/brindisi',
+  '/vini',
+  '/mappa',
+  '/contatti',
+  '/gmail',
+];
 
 const STYLE_BY_LANG: Record<SupportedLang, string> = {
   it: "Warm, refined Italian maître d'hôtel and sommelier presenting a New Year's Eve gourmet menu with natural expressive warmth, authentic Italian pronunciation, and clear pacing.",
@@ -50,6 +62,38 @@ function cacheAudio(key: string, entry: CachedAudio) {
     }
   }
   audioCache.set(key, entry);
+}
+
+function resolveBaseUrl(req: Request): string {
+  const configured = process.env.APP_URL?.trim();
+  if (configured && configured !== 'MY_APP_URL') {
+    return configured.replace(/\/+$/, '');
+  }
+  const host = req.get('host') || `localhost:${PORT}`;
+  const proto = req.protocol || 'https';
+  return `${proto}://${host}`;
+}
+
+function injectAbsoluteSocialMeta(
+  html: string,
+  baseUrl: string,
+  reqPath: string
+): string {
+  const normalizedSlug =
+    reqPath === '/' || !reqPath ? DEFAULT_SLUG : reqPath.replace(/\/+$/, '');
+  const absoluteImageUrl = `${baseUrl}${SOCIAL_PREVIEW_IMAGE_PATH}`;
+  const absoluteCanonicalUrl = `${baseUrl}${normalizedSlug}`;
+
+  return html
+    .replaceAll(SOCIAL_PREVIEW_IMAGE_PATH, absoluteImageUrl)
+    .replaceAll(
+      `<link rel="canonical" href="${DEFAULT_SLUG}" />`,
+      `<link rel="canonical" href="${absoluteCanonicalUrl}" />`
+    )
+    .replaceAll(
+      `<meta property="og:url" content="${DEFAULT_SLUG}" />`,
+      `<meta property="og:url" content="${absoluteCanonicalUrl}" />`
+    );
 }
 
 async function synthesizeSpeech(text: string, lang: SupportedLang): Promise<CachedAudio> {
@@ -97,6 +141,7 @@ async function synthesizeSpeech(text: string, lang: SupportedLang): Promise<Cach
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', true);
   app.use(express.json({ limit: '64kb' }));
 
   app.post('/api/tts', async (req, res) => {
@@ -145,12 +190,36 @@ async function startServer() {
       server: { middlewareMode: true },
       appType: 'spa',
     });
+
+    app.get(SLUG_ROUTES, async (req, res, next) => {
+      try {
+        const indexPath = path.resolve(import.meta.dirname, 'index.html');
+        const template = fs.readFileSync(indexPath, 'utf-8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, template);
+        const html = injectAbsoluteSocialMeta(
+          transformed,
+          resolveBaseUrl(req),
+          req.path
+        );
+        res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
+      } catch (err) {
+        next(err);
+      }
+    });
+
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(import.meta.dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+    const distIndexPath = path.join(distDir, 'index.html');
+    app.use(express.static(distDir, { index: false }));
+    app.get('*', (req, res) => {
+      const rawHtml = fs.readFileSync(distIndexPath, 'utf-8');
+      const html = injectAbsoluteSocialMeta(
+        rawHtml,
+        resolveBaseUrl(req),
+        req.path
+      );
+      res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
     });
   }
 

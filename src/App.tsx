@@ -22,7 +22,23 @@ const SCREEN_ICONS: { id: AppScreen; icon: string }[] = [
   { id: 'workspace', icon: 'mail' },
 ];
 
-function getScreenFromHash(): AppScreen {
+const SCREEN_TO_SLUG: Record<AppScreen, string> = {
+  carosello: '/cenone-san-silvestro-2027',
+  brindisi: '/brindisi',
+  vini: '/vini',
+  mappa: '/mappa',
+  contatti: '/contatti',
+  workspace: '/gmail',
+};
+
+function getScreenFromLocation(): AppScreen {
+  const pathSlug = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  if (pathSlug === '/brindisi') return 'brindisi';
+  if (pathSlug === '/vini') return 'vini';
+  if (pathSlug === '/mappa') return 'mappa';
+  if (pathSlug === '/contatti') return 'contatti';
+  if (pathSlug === '/gmail' || pathSlug === '/workspace') return 'workspace';
+
   const hash = window.location.hash.replace('#', '').toLowerCase();
   if (
     hash === 'brindisi' ||
@@ -36,12 +52,27 @@ function getScreenFromHash(): AppScreen {
   return 'carosello';
 }
 
+function syncDocumentCanonicalAndOgUrl(screen: AppScreen) {
+  const fullUrl = `${window.location.origin}${SCREEN_TO_SLUG[screen]}`;
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (canonical) canonical.href = fullUrl;
+  const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+  if (ogUrl) ogUrl.content = fullUrl;
+}
+
 function AppShell() {
   const { lang, setLang } = useLanguage();
   const t = TRANSLATIONS[lang];
 
-  const [activeScreen, setActiveScreen] = useState<AppScreen>(getScreenFromHash);
+  const [activeScreen, setActiveScreen] = useState<AppScreen>(getScreenFromLocation);
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
+
+  useEffect(() => {
+    if (window.location.pathname === '/' || window.location.pathname === '') {
+      window.history.replaceState(null, '', SCREEN_TO_SLUG[activeScreen]);
+    }
+    syncDocumentCanonicalAndOgUrl(activeScreen);
+  }, [activeScreen]);
 
   useEffect(() => {
     const onQuotaExceeded = () => {
@@ -54,16 +85,24 @@ function AppShell() {
   }, []);
 
   useEffect(() => {
-    const onHashChange = () => {
-      setActiveScreen(getScreenFromHash());
+    const syncScreen = () => {
+      setActiveScreen(getScreenFromLocation());
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', syncScreen);
+    window.addEventListener('hashchange', syncScreen);
+    return () => {
+      window.removeEventListener('popstate', syncScreen);
+      window.removeEventListener('hashchange', syncScreen);
+    };
   }, []);
 
   const handleNavigate = useCallback((screen: AppScreen) => {
     setActiveScreen(screen);
-    window.location.hash = screen;
+    const nextSlug = SCREEN_TO_SLUG[screen];
+    if (window.location.pathname !== nextSlug) {
+      window.history.pushState(null, '', nextSlug);
+    }
+    syncDocumentCanonicalAndOgUrl(screen);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 

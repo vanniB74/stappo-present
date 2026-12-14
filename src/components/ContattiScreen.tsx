@@ -104,6 +104,7 @@ export function ContattiScreen({ onNavigate }: ContattiScreenProps) {
         await navigator.share({
           title: tc.shareTitle,
           text: tc.shareText,
+          url: `${window.location.origin}/cenone-san-silvestro-2027`,
         });
         showToast(tc.sharedToast);
         return;
