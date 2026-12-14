@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+@theme {
+  --color-champagne-gold: #C59B43;
+  --color-light-primary: #500311;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #6E1B24;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #7A5900;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FDCE70;
+  --color-light-on-secondary-container: #402D00;
+  --color-light-tertiary: #1B2907;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #303F1A;
+  --color-light-on-tertiary-container: #E5F8C3;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FFF8F0;
+  --color-light-on-background: #1F1B0F;
+  --color-light-surface: #FFF8F0;
+  --color-light-surface-dim: #E3D9C5;
+  --color-light-surface-bright: #FFF8F0;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FDF3DD;
+  --color-light-surface-container: #F7EDD8;
+  --color-light-surface-container-high: #F1E7D2;
+  --color-light-surface-container-highest: #EBE2CD;
+  --color-light-on-surface: #1F1B0F;
+  --color-light-surface-variant: #F9DCDB;
+  --color-light-on-surface-variant: #554242;
+  --color-light-outline: #887272;
+  --color-light-outline-variant: #DBC0C0;
+  --color-light-inverse-surface: #353022;
+  --color-light-inverse-on-surface: #FAF0DB;
+  --color-light-inverse-primary: #FFB3B4;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+  --spacing-page-margin: 20px;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-title: "Raleway", sans-serif;
+  --font-body: "Raleway", sans-serif;
+  --font-label: "Raleway", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 46px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.2px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--letter-spacing: 0.1px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 15px;
+  --text-title-md--line-height: 20px;
+  --text-title-md--letter-spacing: 0.15px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0.1px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--letter-spacing: 0.15px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.5px;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.6px;
+  --text-label-sm--font-weight: 500;
+
+  --ease-state-change: ease-out;
+  --ease-slide-transition: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes floatBubble {
+  0% {
+    transform: translateY(24px) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-104px) scale(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleClink {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  35% {
+    transform: rotate(-8deg) scale(1.06);
+  }
+  65% {
+    transform: rotate(6deg) scale(1.06);
+  }
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25) rotate(20deg);
+  }
+}
+
+@keyframes swayPine {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(-24px) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(400px) translateX(18px) rotate(120deg);
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(840px) translateX(-12px) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+.bubble-anim-1 { animation: floatBubble 2.4s ease-out infinite; }
+.bubble-anim-2 { animation: floatBubble 2.9s ease-out 0.5s infinite; }
+.bubble-anim-3 { animation: floatBubble 2.2s ease-out 1.0s infinite; }
+.bubble-anim-4 { animation: floatBubble 2.7s ease-out 1.4s infinite; }
+.bubble-anim-5 { animation: floatBubble 2.5s ease-out 0.8s infinite; }
+.toast-clink { animation: gentleClink 2.0s ease-in-out infinite; }
+.star-twinkle-1 { animation: twinkleStar 2.2s ease-in-out infinite; }
+.star-twinkle-2 { animation: twinkleStar 2.6s ease-in-out 0.7s infinite; }
+.pine-sway { animation: swayPine 3.6s ease-in-out infinite; transform-origin: top right; }
+.snow-mote-1 { animation: snowFall 5.2s linear infinite; }
+.snow-mote-2 { animation: snowFall 6.4s linear 1.2s infinite; }
+.snow-mote-3 { animation: snowFall 5.8s linear 2.5s infinite; }
+.snow-mote-4 { animation: snowFall 7.0s linear 0.6s infinite; }
+.snow-mote-5 { animation: snowFall 6.0s linear 3.3s infinite; }
+.snow-mote-6 { animation: snowFall 5.5s linear 1.9s infinite; }
+.progress-active-fill {
+  transform-origin: left center;
+  animation: progressFill 5s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble-anim-1,
+  .bubble-anim-2,
+  .bubble-anim-3,
+  .bubble-anim-4,
+  .bubble-anim-5,
+  .toast-clink,
+  .star-twinkle-1,
+  .star-twinkle-2,
+  .pine-sway,
+  .snow-mote-1,
+  .snow-mote-2,
+  .snow-mote-3,
+  .snow-mote-4,
+  .snow-mote-5,
+  .snow-mote-6,
+  .progress-active-fill {
+    animation: none !important;
+  }
+}
+
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-appearance: none;
+  background-color: #ffffff;
+  background-image: none;
+  border: 1px solid #747775;
+  border-radius: 20px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: 'Raleway', Roboto, arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  height: 44px;
+  letter-spacing: 0.25px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 16px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.218s, border-color 0.218s, box-shadow 0.218s;
+  vertical-align: middle;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.gsi-material-button .gsi-material-button-icon {
+  height: 20px;
+  margin-right: 12px;
+  min-width: 20px;
+  width: 20px;
+}
+
+.gsi-material-button .gsi-material-button-content-wrapper {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  height: 100%;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.gsi-material-button .gsi-material-button-contents {
+  flex-grow: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+
+.gsi-material-button .gsi-material-button-state {
+  transition: opacity 0.218s;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.gsi-material-button:disabled {
+  cursor: not-allowed;
+  background-color: #ffffff61;
+  border-color: #1f1f1f1f;
+  opacity: 0.65;
+}
+
+.gsi-material-button:not(:disabled):hover {
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+}
+
+.gsi-material-button:not(:disabled):hover .gsi-material-button-state {
+  background-color: #303030;
+  opacity: 0.08;
+}

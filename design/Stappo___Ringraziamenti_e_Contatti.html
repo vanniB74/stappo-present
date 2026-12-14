@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stappo — Ringraziamenti e Contatti</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b929f40cceb66a51===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'champagne-gold': '#C59B43',
+        'light-primary': '#500311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6E1B24',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7A5900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDCE70',
+        'light-on-secondary-container': '#402D00',
+        'light-tertiary': '#1B2907',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#303F1A',
+        'light-on-tertiary-container': '#E5F8C3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F0',
+        'light-on-background': '#1F1B0F',
+        'light-surface': '#FFF8F0',
+        'light-surface-dim': '#E3D9C5',
+        'light-surface-bright': '#FFF8F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FDF3DD',
+        'light-surface-container': '#F7EDD8',
+        'light-surface-container-high': '#F1E7D2',
+        'light-surface-container-highest': '#EBE2CD',
+        'light-on-surface': '#1F1B0F',
+        'light-surface-variant': '#F9DCDB',
+        'light-on-surface-variant': '#554242',
+        'light-outline': '#887272',
+        'light-outline-variant': '#DBC0C0',
+        'light-inverse-surface': '#353022',
+        'light-inverse-on-surface': '#FAF0DB',
+        'light-inverse-primary': '#FFB3B4',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'slide-transition': '420ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-transition': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Raleway:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes snow-fall-a {
+      0% { transform: translateY(-20px) translateX(0px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.72; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(720px) translateX(18px) rotate(180deg); opacity: 0; }
+    }
+    @keyframes snow-fall-b {
+      0% { transform: translateY(-24px) translateX(0px) rotate(0deg); opacity: 0; }
+      18% { opacity: 0.65; }
+      85% { opacity: 0.48; }
+      100% { transform: translateY(740px) translateX(-16px) rotate(-150deg); opacity: 0; }
+    }
+    @keyframes star-twinkle {
+      0%, 100% { opacity: 0.42; transform: scale(0.88) rotate(-6deg); }
+      50% { opacity: 1; transform: scale(1.22) rotate(8deg); }
+    }
+    @keyframes pine-sway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .snow-mote-1 { animation: snow-fall-a 6.8s linear 0s infinite; }
+    .snow-mote-2 { animation: snow-fall-b 8.2s linear 1.2s infinite; }
+    .snow-mote-3 { animation: snow-fall-a 7.5s linear 2.4s infinite; }
+    .snow-mote-4 { animation: snow-fall-b 9.1s linear 0.6s infinite; }
+    .snow-mote-5 { animation: snow-fall-a 6.4s linear 3.1s infinite; }
+    .star-twinkle-1 { animation: star-twinkle 2.4s ease-in-out 0s infinite; }
+    .star-twinkle-2 { animation: star-twinkle 2.8s ease-in-out 0.9s infinite; }
+    .pine-sway { animation: pine-sway 3.8s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow-mote-1, .snow-mote-2, .snow-mote-3, .snow-mote-4, .snow-mote-5,
+      .star-twinkle-1, .star-twinkle-2, .pine-sway {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+  <!-- Mobile Storytelling Container (390px frame) -->
+  <div class="relative w-full max-w-[390px] mx-auto min-h-screen px-gutter-md py-gutter-md flex flex-col justify-between gap-gutter-md overflow-x-hidden">
+
+    <!-- Page-Level Animated Christmas Decorations -->
+    <div class="pointer-events-none fixed inset-0 max-w-[390px] mx-auto overflow-hidden z-20" aria-hidden="true">
+      <svg class="absolute -top-1 -right-2 w-28 h-20 pine-sway origin-top-right opacity-90" viewBox="0 0 112 80" fill="none">
+        <path d="M110 2C88 18 68 28 38 36" stroke="#1B2907" stroke-width="3" stroke-linecap="round"></path>
+        <path d="M92 14L82 4M86 17L70 10M74 23L62 14M64 28L50 22M52 32L38 28" stroke="#303F1A" stroke-width="2.2" stroke-linecap="round"></path>
+        <path d="M90 16L94 30M78 21L82 35M66 26L68 40M54 31L54 44" stroke="#1B2907" stroke-width="2" stroke-linecap="round"></path>
+        <circle cx="80" cy="18" r="3.5" fill="#500311"></circle>
+        <circle cx="74" cy="22" r="3" fill="#6E1B24"></circle>
+        <circle cx="56" cy="30" r="3.2" fill="#500311"></circle>
+        <circle cx="62" cy="24" r="2.2" fill="#C59B43"></circle>
+      </svg>
+      <span class="material-symbols-outlined snow-mote-1 absolute top-0 left-5 text-title-md text-light-primary/60">ac_unit</span>
+      <span class="material-symbols-outlined snow-mote-2 absolute top-0 left-28 text-headline-md text-champagne-gold">ac_unit</span>
+      <span class="material-symbols-outlined snow-mote-3 absolute top-0 left-52 text-title-md text-light-tertiary/55">ac_unit</span>
+      <span class="material-symbols-outlined snow-mote-4 absolute top-0 right-20 text-title-lg text-champagne-gold">ac_unit</span>
+      <span class="material-symbols-outlined snow-mote-5 absolute top-0 right-4 text-headline-md text-light-primary/50">ac_unit</span>
+      <svg class="absolute bottom-24 left-2 w-6 h-6 star-twinkle-1" viewBox="0 0 24 24" fill="none" style="transform-box: fill-box; transform-origin: center;">
+        <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" fill="#C59B43"></path>
+      </svg>
+      <svg class="absolute bottom-20 right-2 w-7 h-7 star-twinkle-2" viewBox="0 0 24 24" fill="none" style="transform-box: fill-box; transform-origin: center;">
+        <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" fill="#FDCE70"></path>
+      </svg>
+    </div>
+
+    <!-- Contextual Header -->
+    <header class="relative z-10 flex items-center justify-between gap-gutter-sm">
+      <a href="../carosello-cenone/CaroselloCenone.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Torna al carosello del menù" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="flex flex-col items-center">
+        <span data-design-text-token="label-sm" class="text-label-sm uppercase text-light-secondary">Stappo · Cisternino</span>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Mauro Amato</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="mic-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-pressed="false" aria-label="Attiva comandi vocali (indietro, brindisi, vini)" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-title-md" id="mic-icon" aria-hidden="true">mic</span>
+        </button>
+
+        <button id="voice-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-pressed="false" aria-label="Ascolta sintesi vocale della pagina" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-title-md" id="voice-icon" aria-hidden="true">volume_up</span>
+        </button>
+
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-1 rounded-full bg-light-surface-container-highest text-light-on-surface tabular-nums">
+          <span data-design-text-token="label-sm" class="text-label-sm">2027</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Thank You & Owner Card -->
+    <main class="relative z-10 flex-1 flex flex-col gap-gutter-md">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-light-surface-container-low border border-champagne-gold overflow-hidden shadow-sm flex flex-col">
+        <div class="relative w-full h-72 bg-light-surface-container-high overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcsSP3PG0XjKoOV0kdF_HiUU8p9dyh_Xys4KJfj5WG1glk_v1Nv76905De7JLjoqcfTpXPO2gAjJENSS7wHYYlJ-XdoMtY8_UxBpgnkh0oTWroNc5q9IbrusWnauLxmSUbUDTxEC17zpD5ltAB1Tal4SWtZ8SkS4lzpmlE-m8xF6DuoZQqA-dKAJ7BRi_PLWTCnCFmr3lwhBCsZynZtJvnbRlJshWtWK6dom9Yopd9CGn2O4VXjMYAZ4dg" alt="Mauro Amato, proprietario di Stappo Street Wine &amp; Food davanti al locale al civico 13 di Cisternino" class="w-full h-full object-cover object-[50%_22%]" data-stitch-original-src="e0011cf0734a0242===../../uploads/img-20261214-wa0020-1-1df9ec.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-light-on-surface/55 via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute top-gutter-sm left-gutter-sm">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-primary text-light-on-primary uppercase">
+              <span data-design-text-token="label-sm" class="text-label-sm">Grazie di cuore</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="text-label-sm uppercase text-light-secondary">Proprietario · Stappo</span>
+            <span class="material-symbols-outlined text-title-md text-champagne-gold star-twinkle-1" aria-hidden="true">favorite</span>
+          </div>
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance">
+            Vi aspettiamo da Stappo
+          </h1>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+            Un grazie speciale da Mauro Amato per aver scoperto il nostro Cenone di San Silvestro. Prenota il tuo tavolo per festeggiare l&#39;arrivo del 2027 o per una serata tra cucina e vini pugliesi a Cisternino.
+          </p>
+
+          <!-- Contact & Reservation Buttons -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <a href="https://wa.me/390000000000?text=Ciao%20Mauro%2C%20vorrei%20prenotare%20un%20tavolo%20da%20Stappo!" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Prenota su WhatsApp</span>
+            </a>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <a href="tel:+390000000000" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded-full bg-light-surface-container-high text-light-on-surface border border-light-outline-variant font-label transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Chiama</span>
+              </a>
+
+              <a href="mailto:info@stappocisternino.it?subject=Prenotazione%20Stappo%20San%20Silvestro" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded-full bg-light-surface-container-high text-light-on-surface border border-light-outline-variant font-label transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">mail</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Invia Email</span>
+              </a>
+            </div>
+
+            <a href="https://maps.google.com/?q=Via+Duca+d%27Aosta+13+Cisternino" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container hover:bg-light-surface-container-high transition-colors">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">location_on</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Dove mangiare da Stappo</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Via Duca D&#39;Aosta 13, Cisternino</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">open_in_new</span>
+            </a>
+
+            <button id="share-menu-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-full bg-light-surface-container-high text-light-on-surface border border-light-outline-variant font-label transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">ios_share</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Salva o condividi il menù</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 flex flex-col gap-gutter-sm pt-gutter-xs">
+      <a href="../carosello-cenone/CaroselloCenone.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg" class="text-label-lg">Torna al carosello del menù</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const voiceToggle = document.getElementById('voice-toggle');
+      const voiceIcon = document.getElementById('voice-icon');
+      let isVoiceActive = false;
+
+      const pageSummary = "Ringraziamenti finali di Mauro Amato, proprietario di Stappo Street Wine and Food a Cisternino, in via Duca D'Aosta tredici. Da questa pagina puoi prenotare un tavolo su WhatsApp, chiamare, inviare un'email o aprire la posizione su mappa.";
+
+      function updateVoiceUI() {
+        voiceToggle.setAttribute('aria-pressed', isVoiceActive ? 'true' : 'false');
+        voiceToggle.setAttribute(
+          'aria-label',
+          isVoiceActive ? 'Ferma sintesi vocale della pagina' : 'Ascolta sintesi vocale della pagina'
+        );
+        voiceIcon.textContent = isVoiceActive ? 'graphic_eq' : 'volume_up';
+        voiceToggle.classList.toggle('bg-light-primary', isVoiceActive);
+        voiceToggle.classList.toggle('text-light-on-primary', isVoiceActive);
+        voiceToggle.classList.toggle('border-light-primary', isVoiceActive);
+        voiceToggle.classList.toggle('bg-light-surface-container-low', !isVoiceActive);
+        voiceToggle.classList.toggle('text-light-on-surface', !isVoiceActive);
+        voiceToggle.classList.toggle('border-light-outline-variant', !isVoiceActive);
+      }
+
+      function stopVoice() {
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (err) {}
+        isVoiceActive = false;
+        updateVoiceUI();
+      }
+
+      voiceToggle.addEventListener('click', () => {
+        if (isVoiceActive) {
+          stopVoice();
+          return;
+        }
+        isVoiceActive = true;
+        updateVoiceUI();
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(pageSummary);
+            utterance.lang = 'it-IT';
+            utterance.rate = 0.98;
+            utterance.onend = () => {
+              isVoiceActive = false;
+              updateVoiceUI();
+            };
+            utterance.onerror = () => {
+              isVoiceActive = false;
+              updateVoiceUI();
+            };
+            window.speechSynthesis.speak(utterance);
+          }
+        } catch (err) {}
+      });
+
+      window.addEventListener('beforeunload', stopVoice);
+
+      // Voice commands (Web Speech API SpeechRecognition)
+      const micToggle = document.getElementById('mic-toggle');
+      const micIcon = document.getElementById('mic-icon');
+      const cmdToast = document.createElement('div');
+      cmdToast.id = 'voice-cmd-toast';
+      cmdToast.setAttribute('role', 'status');
+      cmdToast.setAttribute('aria-live', 'polite');
+      cmdToast.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-gutter-md py-2 rounded-full bg-light-inverse-surface text-light-inverse-on-surface text-label-md shadow-md whitespace-nowrap pointer-events-none';
+      document.body.appendChild(cmdToast);
+
+      let cmdToastTimer = null;
+      function showCmdToast(msg) {
+        cmdToast.textContent = msg;
+        cmdToast.classList.remove('hidden');
+        if (cmdToastTimer) clearTimeout(cmdToastTimer);
+        cmdToastTimer = setTimeout(() => {
+          cmdToast.classList.add('hidden');
+        }, 2200);
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      let isMicActive = false;
+
+      function updateMicUI() {
+        micToggle.setAttribute('aria-pressed', isMicActive ? 'true' : 'false');
+        micToggle.setAttribute(
+          'aria-label',
+          isMicActive ? 'Disattiva comandi vocali' : 'Attiva comandi vocali (indietro, brindisi, vini)'
+        );
+        micIcon.textContent = isMicActive ? 'mic_none' : 'mic';
+        micToggle.classList.toggle('bg-light-primary', isMicActive);
+        micToggle.classList.toggle('text-light-on-primary', isMicActive);
+        micToggle.classList.toggle('border-light-primary', isMicActive);
+        micToggle.classList.toggle('bg-light-surface-container-low', !isMicActive);
+        micToggle.classList.toggle('text-light-on-surface', !isMicActive);
+        micToggle.classList.toggle('border-light-outline-variant', !isMicActive);
+      }
+
+      function handleVoiceCommand(transcript) {
+        const cmd = transcript.toLowerCase().trim();
+        if (!cmd) return;
+        if (cmd.includes('indietro') || cmd.includes('torna') || cmd.includes('menu') || cmd.includes('menù') || cmd.includes('carosello')) {
+          showCmdToast('Comando: Torna al menù');
+          window.location.href = '../carosello-cenone/CaroselloCenone.html';
+        } else if (cmd.includes('brindisi') || cmd.includes('panettone')) {
+          showCmdToast('Comando: Brindisi');
+          window.location.href = '../dettaglio-brindisi/DettaglioBrindisi.html';
+        } else if (cmd.includes('vini') || cmd.includes('carta') || cmd.includes('cantina')) {
+          showCmdToast('Comando: Carta dei vini');
+          window.location.href = '../carta-vini-puglia/CartaViniPuglia.html';
+        } else if (cmd.includes('scarica') || cmd.includes('salva') || cmd.includes('condividi')) {
+          showCmdToast('Comando: Salva il menù');
+          shareMenuBtn.click();
+        } else if (cmd.includes('leggi') || cmd.includes('ascolta') || cmd.includes('voce')) {
+          showCmdToast('Comando: Leggi');
+          if (!isVoiceActive) voiceToggle.click();
+        } else if (cmd.includes('stop') || cmd.includes('ferma') || cmd.includes('silenzio')) {
+          showCmdToast('Comando: Stop');
+          if (isVoiceActive) stopVoice();
+        }
+      }
+
+      const shareMenuBtn = document.getElementById('share-menu-btn');
+      const menuShareText = [
+        "Stappo — Street Wine & Food (Via Duca D'Aosta 13, Cisternino)",
+        "Cenone di San Silvestro · 31 Dicembre 2026 (€ 65 / persona)",
+        "1. Insalata di mare alla barese e rosa di salmone affumicato",
+        "2. Crespelle fatte in casa con ricotta, gamberi e porcini",
+        "3. Darna di salmone in crosta di pistacchi",
+        "4. Zampone con lenticchie (portata calda salata)",
+        "Brindisi di Mezzanotte: Panettone & Calice di bollicine (incluso nel menù)",
+        "Vini ai pasti ordinabili alla carta · Mauro Amato"
+      ].join('\n');
+
+      shareMenuBtn.addEventListener('click', async () => {
+        try {
+          if (navigator.share) {
+            await navigator.share({
+              title: 'Stappo — Cenone di San Silvestro 2027',
+              text: menuShareText
+            });
+            showCmdToast('Menù condiviso!');
+            return;
+          }
+        } catch (err) {}
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(menuShareText);
+            showCmdToast('Menù copiato negli appunti!');
+            return;
+          }
+        } catch (err) {}
+        showCmdToast('Usa Scarica / Esporta nella barra in alto');
+      });
+
+      function stopMic() {
+        isMicActive = false;
+        updateMicUI();
+        try {
+          if (recognition) recognition.stop();
+        } catch (err) {}
+      }
+
+      micToggle.addEventListener('click', () => {
+        if (!SpeechRec) {
+          showCmdToast('Comandi vocali non supportati su questo browser');
+          return;
+        }
+        if (isMicActive) {
+          stopMic();
+          return;
+        }
+        try {
+          recognition = new SpeechRec();
+          recognition.lang = 'it-IT';
+          recognition.continuous = true;
+          recognition.interimResults = false;
+          recognition.onresult = (event) => {
+            const last = event.results[event.results.length - 1];
+            if (last && last[0]) handleVoiceCommand(last[0].transcript);
+          };
+          recognition.onerror = () => stopMic();
+          recognition.onend = () => {
+            if (isMicActive) {
+              try { recognition.start(); } catch (err) { stopMic(); }
+            }
+          };
+          recognition.start();
+          isMicActive = true;
+          updateMicUI();
+          showCmdToast('Ascolto: "indietro", "brindisi", "vini"');
+        } catch (err) {
+          stopMic();
+          showCmdToast('Microfono non disponibile');
+        }
+      });
+
+      window.addEventListener('beforeunload', stopMic);
+    })();
+  </script>
+
+
+</body></html>

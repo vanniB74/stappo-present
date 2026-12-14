@@ -1,0 +1,6 @@
+{
+  "name": "Stappo — Cenone di San Silvestro 2027",
+  "description": "Percorso degustazione del Cenone di San Silvestro 2027, brindisi di mezzanotte, selezione vini della Puglia e contatti di Stappo Street Wine & Food a Cisternino.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
